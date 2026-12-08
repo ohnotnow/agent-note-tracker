@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-08
+### Added
+- `ant handover export` prints the newest handover as markdown, the same as `ant export <id>`, so it can be piped straight into a markdown reader. Unlike `ant handover` it does not mark the entry as shown, so reading it yourself doesn't let a session edit it without reading it first.
+
+## [1.14.2] - 2026-11-16
+### Changed
+- Release builds now use the latest stable Go toolchain (`check-latest: true`), and the release workflow runs `govulncheck` before building. No changes to `ant` itself.
+
 ## [1.14.1] - 2026-11-07
 ### Fixed
 - `ant handover create --help` (or `-h`) in a project with no `ant init` yet failed with the "uninitialised" error instead of printing the usage. Help is only spotted as the first argument after `create`, so `ant handover create --body x --help` before init still gives the error.
@@ -129,7 +137,9 @@ First stable release. No code changes from `v0.3.0` — this tag marks the publi
 
 ## [0.1.0] - 2026-05-01
 
-[Unreleased]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.1...HEAD
+[Unreleased]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.2...v1.15.0
+[1.14.2]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.1...v1.14.2
 [1.14.1]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.13.0...v1.14.0
 [1.12.0]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.11.0...v1.12.0
