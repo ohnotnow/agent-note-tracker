@@ -5,7 +5,8 @@ import (
 	"fmt"
 )
 
-// Handover handles 'ant handover' and 'ant handover create'.
+// Handover handles 'ant handover', 'ant handover create' and
+// 'ant handover export'.
 //
 // With no arguments it prints the newest handover entry in full, the same
 // shape as 'ant show', and marks it shown so the session can append to it.
@@ -14,37 +15,26 @@ import (
 //
 // 'ant handover create' takes the same flags as 'ant add', with the kind set
 // to handover and the previous handover (if any) superseded automatically.
+//
+// 'ant handover export' prints the newest handover as markdown, the same as
+// 'ant export <id>', for a person to read. Unlike the bare form it does not
+// mark the entry shown: a person reading it is not a session picking it up.
 func (a *App) Handover(args []string) error {
-	if len(args) > 0 && args[0] == "create" {
-		return a.handoverCreate(args[1:])
+	if len(args) > 0 {
+		switch args[0] {
+		case "create":
+			return a.handoverCreate(args[1:])
+		case "export":
+			return a.handoverExport(args[1:])
+		}
 	}
 
-	fs := flag.NewFlagSet("handover", flag.ContinueOnError)
-	fs.SetOutput(a.Stderr)
-	fs.Usage = func() {
-		fmt.Fprintln(a.Stderr, "usage: ant handover")
-		fmt.Fprintln(a.Stderr, "  Print the newest handover entry in full.")
-		fmt.Fprintln(a.Stderr, "usage: ant handover create <add flags>")
-		fmt.Fprintln(a.Stderr, "  Add a handover entry that supersedes the previous one. Takes the")
-		fmt.Fprintln(a.Stderr, "  same flags as 'ant add' except --kind and --supersedes.")
-	}
-	if err := a.parseFlags(fs, args); err != nil {
+	if err := a.parseHandoverFlags("handover", args); err != nil {
 		return err
 	}
-	if fs.NArg() != 0 {
-		return NewError(CodeUsage, "usage: ant handover [create <add flags>]")
-	}
-
-	store, _, err := a.requireInitialised()
+	store, latest, err := a.requireLatestHandover()
 	if err != nil {
 		return err
-	}
-	latest, err := latestHandover(store)
-	if err != nil {
-		return err
-	}
-	if latest == "" {
-		return NewError(CodeNotFound, "no handover recorded, write one with: ant handover create --body @file.md")
 	}
 	prefix, _, err := store.GetPrefix()
 	if err != nil {
@@ -58,6 +48,58 @@ func (a *App) Handover(args []string) error {
 		return err
 	}
 	return a.writeJSON(entry)
+}
+
+// handoverExport runs 'ant export' on the newest handover.
+func (a *App) handoverExport(args []string) error {
+	if err := a.parseHandoverFlags("handover export", args); err != nil {
+		return err
+	}
+	_, latest, err := a.requireLatestHandover()
+	if err != nil {
+		return err
+	}
+	return a.Export([]string{latest})
+}
+
+// parseHandoverFlags parses the flags of the forms that take none, so that
+// --help prints the usage and anything else is refused.
+func (a *App) parseHandoverFlags(name string, args []string) error {
+	fs := flag.NewFlagSet(name, flag.ContinueOnError)
+	fs.SetOutput(a.Stderr)
+	fs.Usage = func() {
+		fmt.Fprintln(a.Stderr, "usage: ant handover")
+		fmt.Fprintln(a.Stderr, "  Print the newest handover entry in full.")
+		fmt.Fprintln(a.Stderr, "usage: ant handover create <add flags>")
+		fmt.Fprintln(a.Stderr, "  Add a handover entry that supersedes the previous one. Takes the")
+		fmt.Fprintln(a.Stderr, "  same flags as 'ant add' except --kind and --supersedes.")
+		fmt.Fprintln(a.Stderr, "usage: ant handover export")
+		fmt.Fprintln(a.Stderr, "  Print the newest handover as markdown, like 'ant export <id>'.")
+	}
+	if err := a.parseFlags(fs, args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 {
+		return NewError(CodeUsage, "usage: ant handover [create <add flags> | export]")
+	}
+	return nil
+}
+
+// requireLatestHandover returns the store and the newest handover's public
+// id, or a not-found error naming how to write one.
+func (a *App) requireLatestHandover() (*Store, string, error) {
+	store, _, err := a.requireInitialised()
+	if err != nil {
+		return nil, "", err
+	}
+	latest, err := latestHandover(store)
+	if err != nil {
+		return nil, "", err
+	}
+	if latest == "" {
+		return nil, "", NewError(CodeNotFound, "no handover recorded, write one with: ant handover create --body @file.md")
+	}
+	return store, latest, nil
 }
 
 // handoverCreate runs 'ant add' with the kind and supersedes link filled in.

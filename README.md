@@ -182,11 +182,12 @@ history of how the vision evolved, render it to markdown periodically
 ## Handovers
 
 A `handover` entry says where a session got to and what the next one
-should pick up. Two commands look after them:
+should pick up. Three commands look after them:
 
 ```sh
 $ ant handover create --title "Day 6" --body @handover.md
 $ ant handover
+$ ant handover export
 ```
 
 `ant handover create` takes the same flags as `ant add`, sets the kind
@@ -195,6 +196,9 @@ one. It refuses `--kind` and `--supersedes`, since either would break
 the chain. `ant handover` prints the newest handover in full, in the
 same shape as `ant show`. "Newest" means most recently created, so a
 handover added by hand with `ant add --kind handover` still counts.
+`ant handover export` prints the same handover as markdown, like
+`ant export <id>`, for when you want to read it yourself. It doesn't
+count as a session having read it.
 
 Keep standing rules out of handovers and put them in the project's
 `CLAUDE.md`, where they are edited in place and travel with the code.
@@ -246,7 +250,7 @@ Two kinds of connection, both shown by `ant show`:
 | `ant search <query>` | Case-insensitive AND-of-terms across title + body |
 | `ant for <issue-id>` | Entries linked to a specific issue id (exact match) |
 | `ant foundation` | Print the project's foundation entry, if one has been recorded |
-| `ant handover` | Print the newest handover in full; `ant handover create` writes the next one and supersedes the last |
+| `ant handover` | Print the newest handover in full; `ant handover create` writes the next one and supersedes the last; `ant handover export` prints the newest as markdown |
 | `ant export [<id>]` | Render entries as markdown; `--json` for JSON |
 | `ant version` | Print the build version, whether the installed skill matches it, and (for releases) whether a newer one is out |
 | `ant self-update` | Update to the latest release; `--check` reports without installing, `--yes` skips the prompt |

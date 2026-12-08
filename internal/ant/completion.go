@@ -39,7 +39,7 @@ _ant_complete() {
     fi
 
     if [ "${cmd}" = "handover" ] && [ "${COMP_CWORD}" -eq 2 ]; then
-        COMPREPLY=( $(compgen -W "create" -- "${cur}") )
+        COMPREPLY=( $(compgen -W "create export" -- "${cur}") )
         return
     fi
 
@@ -77,7 +77,7 @@ _ant() {
         'search:search entries by query'
         'for:show entries linked to an issue id'
         'foundation:show the project foundation entry'
-        'handover:show the newest handover, or create the next one'
+        'handover:show or export the newest handover, or create the next one'
         'export:render entries as markdown or JSON'
         'version:print the build version'
         'install-skills:install the Claude Code skill built into ant'
@@ -104,7 +104,7 @@ _ant() {
                 completion) _values 'shell' bash zsh ;;
                 handover)
                     if (( CURRENT == 2 )); then
-                        _values 'subcommand' create
+                        _values 'subcommand' create export
                     else
                         _arguments \
                             '--body[entry body, @file, or - for stdin]:body:' \

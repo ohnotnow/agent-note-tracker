@@ -127,3 +127,65 @@ func TestHandoverCreate_HelpBeforeInit(t *testing.T) {
 		}
 	}
 }
+
+func TestHandoverExport_NewestAsMarkdown(t *testing.T) {
+	ta := newTestApp(t)
+	initDemo(t, ta, "demo")
+	ta.run(t, nil, "handover", "create", "--title", "Day 1", "--body", "day one")
+	var second Entry
+	ta.run(t, &second, "handover", "create", "--title", "Day 2", "--body", "day two")
+	ta.run(t, nil, "add", "--kind", KindNote, "--body", "a newer note, not a handover")
+
+	ta.reset()
+	if err := ta.Dispatch("handover", []string{"export"}); err != nil {
+		t.Fatalf("handover export: %v", err)
+	}
+	out := ta.stdoutString()
+	for _, want := range []string{"id: " + second.PublicID, "kind: handover", "## Day 2", "day two"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("output missing %q:\n%s", want, out)
+		}
+	}
+	for _, unwanted := range []string{"day one", "a newer note"} {
+		if strings.Contains(out, unwanted) {
+			t.Errorf("output should not contain %q:\n%s", unwanted, out)
+		}
+	}
+}
+
+func TestHandoverExport_NoEntry(t *testing.T) {
+	ta := newTestApp(t)
+	initDemo(t, ta, "demo")
+	err := ta.Dispatch("handover", []string{"export"})
+	if err == nil || !strings.Contains(err.Error(), "no handover recorded") {
+		t.Errorf("err = %v, want 'no handover recorded'", err)
+	}
+}
+
+func TestHandoverExport_RejectsArgs(t *testing.T) {
+	ta := newTestApp(t)
+	initDemo(t, ta, "demo")
+	ta.run(t, nil, "handover", "create", "--body", "where we are")
+	if err := ta.Dispatch("handover", []string{"export", "unexpected"}); err == nil {
+		t.Error("expected error for an unknown positional argument")
+	}
+}
+
+// A person reading the handover must not count as a session having seen it,
+// so a later blind edit from the session is still refused.
+func TestHandoverExport_DoesNotMarkShown(t *testing.T) {
+	t.Setenv("CLAUDE_CODE_SESSION_ID", "session-a")
+	ta := newTestApp(t)
+	initDemo(t, ta, "demo")
+	var h Entry
+	ta.run(t, &h, "handover", "create", "--body", "where we are")
+
+	ta.reset()
+	if err := ta.Dispatch("handover", []string{"export"}); err != nil {
+		t.Fatalf("handover export: %v", err)
+	}
+	expectCode(t, ta.Dispatch("edit", []string{h.PublicID, "--body", "blind rewrite"}), CodeUnread)
+
+	ta.run(t, nil, "handover")
+	ta.run(t, nil, "edit", h.PublicID, "--body", "read then rewritten")
+}

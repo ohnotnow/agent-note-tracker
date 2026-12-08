@@ -144,6 +144,7 @@ handover for you. Don't pass `--kind` or `--supersedes`; it refuses them.
 ```bash
 ant handover create --title "Day 6: start screen done" --body @handover.md
 ant handover                              # the newest one, in full
+ant handover export                       # the newest one as markdown, for a person
 ```
 
 A handover is "where we are and what's next", and nothing else. If you
