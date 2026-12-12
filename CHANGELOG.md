@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.15.1] - 2026-12-12
 ### Changed
 - Dependency updates: `modernc.org/sqlite` v1.64.0, `go-isatty` v0.0.24 and `golang.org/x/sys` v0.49.0. The newer `x/sys` fixes GO-2026-5024, a Windows-only issue that `ant` never called.
 - Building `ant` from source now needs Go 1.26 or later, because the newer `modernc.org/sqlite` requires it.
@@ -141,7 +143,8 @@ First stable release. No code changes from `v0.3.0` — this tag marks the publi
 
 ## [0.1.0] - 2026-05-01
 
-[Unreleased]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.1...HEAD
+[1.15.1]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.2...v1.15.0
 [1.14.2]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.1...v1.14.2
 [1.14.1]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.0...v1.14.1
