@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Dependency updates: `modernc.org/sqlite` v1.64.0, `go-isatty` v0.0.24 and `golang.org/x/sys` v0.49.0. The newer `x/sys` fixes GO-2026-5024, a Windows-only issue that `ant` never called.
+- Building `ant` from source now needs Go 1.26 or later, because the newer `modernc.org/sqlite` requires it.
+- The release workflow pins its GitHub Actions by commit SHA and moves to their current major versions, runs `go mod verify`, and uses govulncheck v1.11.0.
 
 ## [1.15.0] - 2026-12-08
 ### Added
