@@ -47,7 +47,7 @@ everything you've ever written down.
 
 ## Install
 
-Build from source — Go 1.25+:
+Build from source — Go 1.26+:
 
 ```sh
 go install github.com/ohnotnow/agent-note-tracker/cmd/ant@latest      # once tagged

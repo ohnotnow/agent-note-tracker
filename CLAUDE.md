@@ -17,7 +17,7 @@ mental model the code is shaped around.
 
 ## Tooling
 
-- **Go 1.25+** (see `go.mod`). No CGO — pure-Go is deliberate so
+- **Go 1.26+** (see `go.mod`). No CGO — pure-Go is deliberate so
   cross-compilation stays clean.
 - **SQLite via `modernc.org/sqlite`** (pure Go). Don't swap it for a
   CGO binding without a very good reason.
