@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.2] - 2026-12-25
+### Changed
+- The release workflow uses action-gh-release v3.0.6.
+
 ## [1.15.1] - 2026-12-12
 ### Changed
 - Dependency updates: `modernc.org/sqlite` v1.64.0, `go-isatty` v0.0.24 and `golang.org/x/sys` v0.49.0. The newer `x/sys` fixes GO-2026-5024, a Windows-only issue that `ant` never called.
