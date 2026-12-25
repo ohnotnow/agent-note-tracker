@@ -147,7 +147,8 @@ First stable release. No code changes from `v0.3.0` — this tag marks the publi
 
 ## [0.1.0] - 2026-05-01
 
-[Unreleased]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.1...HEAD
+[Unreleased]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.2...HEAD
+[1.15.2]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.1...v1.15.2
 [1.15.1]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.2...v1.15.0
 [1.14.2]: https://github.com/ohnotnow/agent-note-tracker/compare/v1.14.1...v1.14.2
